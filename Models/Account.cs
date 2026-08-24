@@ -1,18 +1,16 @@
-using System.ComponentModel.DataAnnotations;
+namespace PropertyBusiness.Models;
 
-namespace PropertyBusiness.Models
+public abstract class Account
 {
-    public class Account
-    {
-        public required string EmailAccount {get; set;}
-        public void SignIn()
-        {
-            
-        }
-        public void SignOut()
-        {
-            
-        }
+    public int Id { get; set; }
 
+    public required string EmailAccount { get; set; }
+
+    public void SignIn()
+    {
+    }
+
+    public void SignOut()
+    {
     }
 }
