@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PropertyBusiness.Models
 {
-    public class Image
+    public class LogoImage
     {
         public int Id { get; set; }
         [Required, MaxLength(250)]
