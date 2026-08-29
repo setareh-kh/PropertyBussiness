@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PropertyBusiness.Models;
+using PropertyBusiness.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +13,14 @@ builder.Services.AddSwaggerGen();
 // connecting DB
 var myConnection= builder.Configuration.GetConnectionString("MySqlConnection")  ?? throw new InvalidOperationException(
         "Connection string 'MySqlConnection' was not found.");
-builder.Services.AddDbContext<MyDbContext>(opts=>opts.UseMySQL(myConnection));
+builder.Services.AddDbContext<SqlContext>(opts=>opts.UseMySQL(myConnection));
+//install Automapper services
+builder.Services.AddAutoMapper(typeof(Program));
+//install IRepository and Repository as services
+builder.Services.AddScoped<IOfficeRepository,OfficeRepository>();
+builder.Services.AddScoped<IUserRepository,UserRepository>();
+builder.Services.AddScoped<IPersonRepository,PersonRepository>();
+builder.Services.AddScoped<IProvinceRepository,ProvinceRepository>();
 
 var app = builder.Build();
 
