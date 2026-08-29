@@ -140,3 +140,5 @@ D:\.net project\PropertyBussiness\obj\Debug\net10.0\refint\PropertyBussiness.dll
 D:\.net project\PropertyBussiness\obj\Debug\net10.0\PropertyBussiness.pdb
 D:\.net project\PropertyBussiness\obj\Debug\net10.0\PropertyBussiness.genruntimeconfig.cache
 D:\.net project\PropertyBussiness\obj\Debug\net10.0\ref\PropertyBussiness.dll
+D:\.net project\PropertyBussiness\bin\Debug\net10.0\AutoMapper.dll
+D:\.net project\PropertyBussiness\bin\Debug\net10.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll

@@ -167,15 +167,18 @@ namespace PropertyBussiness.Migrations
                     b.Property<DateTime>("ExpireCode")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("varchar(250)");
 
-                    b.Property<int>("Type")
+                    b.Property<int?>("Type")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdateCode")
+                    b.Property<DateTime?>("UpdateCode")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("VerifyCode")

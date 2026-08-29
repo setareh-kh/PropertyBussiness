@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PropertyBussiness")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dce91cbbfe391d7efd417d67ac5eb31bdcafa744")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a442c72fa266b1237dfb513bb1ae476984c198fc")]
 [assembly: System.Reflection.AssemblyProductAttribute("PropertyBussiness")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PropertyBussiness")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
