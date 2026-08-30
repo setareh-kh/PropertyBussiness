@@ -21,6 +21,7 @@ builder.Services.AddScoped<IOfficeRepository,OfficeRepository>();
 builder.Services.AddScoped<IUserRepository,UserRepository>();
 builder.Services.AddScoped<IPersonRepository,PersonRepository>();
 builder.Services.AddScoped<IProvinceRepository,ProvinceRepository>();
+builder.Services.AddScoped<IPersonProvinceRepository,PersonProvinceRepository>();
 
 var app = builder.Build();
 
