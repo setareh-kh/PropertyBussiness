@@ -8,9 +8,9 @@ namespace PropertyBusiness.Repositories
        /// <summary>
        /// use this function to Add a user to database
        /// </summary>
-       /// <param name="email"></param>
+       /// <param name="user"></param>
        /// <returns>User</returns>
-        Task<User> AddAsync(string email);
+        Task<User> AddAsync(User user);
         /// <summary>
         /// use this function to get user by email from database
         /// </summary>
@@ -26,10 +26,9 @@ namespace PropertyBusiness.Repositories
         /// <summary>
         /// use this function to Update user in database
         /// </summary>
-        /// <param name="email"></param>
-        /// <param name="newEmail"></param>
+        /// <param name="user"></param>
         /// <returns>True ore False</returns>
-        Task<bool> UpdateAsync(string email, string newEmail);
+       Task<bool> UpdateAsync(User user);
         /// <summary>
         /// use this function to remove the user from database by id
         /// </summary>

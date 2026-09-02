@@ -7,23 +7,16 @@ using System.Security.Cryptography;
 
 namespace PropertyBusiness.Repositories
 {
-    public class UserRepository:IUserRepository
+    public class UserRepository : IUserRepository
     {
         private readonly SqlContext _sqlContext;
-    
+
         public UserRepository(SqlContext context)
         {
             _sqlContext = context;
         }
-        public async Task<User> AddAsync(string email)
+        public async Task<User> AddAsync(User user)
         {
-            User user = new User
-            {
-                Email = email,
-                VerifyCode = GenerateCode(),
-                ExpireCode = DateTime.UtcNow.AddMinutes(3),
-                CreatedAt = DateTime.UtcNow
-            };
             await _sqlContext.Users.AddAsync(user);
             await _sqlContext.SaveChangesAsync();
             return user;
@@ -39,16 +32,10 @@ namespace PropertyBusiness.Repositories
             return user;
         }
 
-        public async Task<bool> UpdateAsync(string email, string newEmail)
+        public async Task<bool> UpdateAsync(User user)
         {
-            User? user = await GetByEmailAsync(email);
-            if (user != null)
-            {
-                user.Email = newEmail;
-                await _sqlContext.SaveChangesAsync();
-                return true;
-            }
-            else return false;
+            await _sqlContext.SaveChangesAsync();
+            return true;
         }
         public async Task<bool> DeleteAsync(int id)
         {
@@ -66,34 +53,7 @@ namespace PropertyBusiness.Repositories
             var users = await _sqlContext.Users.ToListAsync();
             return users;
         }
-        private async Task<bool> VerificationAsync(int id, string verifyCode)
-        {
-            return await _sqlContext.Users.AnyAsync
-                                (u => u.Id == id &&
-                                u.VerifyCode == verifyCode &&
-                                u.ExpireCode > DateTime.UtcNow);
 
-        }
-        private async Task<User?> UpdateVerifyCodeAsync(string email)
-        {
-            var user = await GetByEmailAsync(email);
-
-            if (user == null)
-                return null;
-
-            user.VerifyCode = GenerateCode();
-            user.ExpireCode = DateTime.UtcNow.AddMinutes(3);
-            user.UpdateCode=DateTime.UtcNow;
-
-            await _sqlContext.SaveChangesAsync();
-
-            return user;
-        }
-
-        private string GenerateCode()
-        {
-            return RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
-        }
 
 
     }

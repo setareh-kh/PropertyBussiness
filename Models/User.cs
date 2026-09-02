@@ -5,9 +5,9 @@ namespace PropertyBusiness.Models
 
     public enum UserType
     {
-        Realtor,
-        PropertyManager,
-        Office
+        Realtor,//0
+        PropertyManager,//1
+        Office //2
     }
 
     public class User

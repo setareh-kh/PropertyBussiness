@@ -8,10 +8,11 @@ namespace PropertyBusiness
         public MapperProfile()
         {
             //mapping requestDtos to models
-            CreateMap<AddPersonDto,Person>();
+            CreateMap<CreatePersonDto,Person>().ForMember(dest => dest.Id , opt => opt.Ignore());
             CreateMap<UpdatePersonDto,Person>();
             CreateMap<AddOfficeDto,Office>();
             CreateMap<UpdateOfficeDto,Office>();
+            
         }
     }
 }

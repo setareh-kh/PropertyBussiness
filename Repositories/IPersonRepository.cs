@@ -10,13 +10,19 @@ namespace PropertyBusiness.Repositories
         /// </summary>
         /// <param name="addPersonDto"></param>
         /// <returns>Person</returns>
-        Task<Person> AddAsync(AddPersonDto addPersonDto);
+         Task<Person> AddAsync(Person person);
         /// <summary>
         /// use this function to get person by id from database
         /// </summary>
         /// <param name="id"></param>
         /// <returns>Person</returns>
         Task<Person?> GetByIdAsync(int id);
+        /// <summary>
+        /// use this function to get person by userid from database
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        Task<Person?> GetByUserIdAsync(int userId);
         /// <summary>
         /// use this function to Update person in database
         /// </summary>

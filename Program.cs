@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using PropertyBusiness.Models;
 using PropertyBusiness.Repositories;
+using PropertyBusiness.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,10 @@ builder.Services.AddScoped<IUserRepository,UserRepository>();
 builder.Services.AddScoped<IPersonRepository,PersonRepository>();
 builder.Services.AddScoped<IProvinceRepository,ProvinceRepository>();
 builder.Services.AddScoped<IPersonProvinceRepository,PersonProvinceRepository>();
+//install IService and Service as services
+builder.Services.AddScoped<IUserService,UserService>();
+builder.Services.AddScoped<IEmailService,EmailService>();
+builder.Services.AddScoped<IPersonService, PersonService>();
 
 var app = builder.Build();
 

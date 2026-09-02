@@ -11,12 +11,12 @@ namespace PropertyBusiness.Models
         [MaxLength(1000)]
         public string? Bio { get; set; }
         [Required]
-        public required DateOnly BirthDay { get; set; }
+        public required DateOnly BirthDay { get; set; }= default;
 
         [Required, MaxLength(250)]
-        public required string LicenseNumber { get; set; }
+        public required string LicenseNumber { get; set; }=string.Empty;
         [Required]
-        public DateTime CreatedAt { get; set; } 
+        public DateTime? CreatedAt { get; set; }
         [Required]
         public DateTime? UpdatedAt { get; set; }
         public ICollection<PersonProvince> ServedAreas { get; set; } = new List<PersonProvince>();

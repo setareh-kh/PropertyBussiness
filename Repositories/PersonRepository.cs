@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 
 namespace PropertyBusiness.Repositories
 {
-    public class PersonRepository:IPersonRepository
+    public class PersonRepository : IPersonRepository
     {
         private readonly SqlContext _sqlContext;
         private readonly IMapper _mapper;
@@ -16,11 +16,9 @@ namespace PropertyBusiness.Repositories
             _sqlContext = context;
             _mapper = mapper;
         }
-        public async Task<Person> AddAsync(AddPersonDto addPersonDto)
+        public async Task<Person> AddAsync(Person person)
         {
-
-            Person person = _mapper.Map<Person>(addPersonDto);
-            person.CreatedAt=DateTime.UtcNow;
+            person.CreatedAt = DateTime.UtcNow;
             await _sqlContext.Persons.AddAsync(person);
             await _sqlContext.SaveChangesAsync();
             return person;
@@ -30,14 +28,18 @@ namespace PropertyBusiness.Repositories
             Person? person = await _sqlContext.Persons.FindAsync(id);
             return person;
         }
-
+        public async Task<Person?> GetByUserIdAsync(int userId)
+        {
+            Person? person = await _sqlContext.Persons.FirstOrDefaultAsync(p => p.UserId == userId);
+            return person;
+        }
         public async Task<bool> UpdateAsync(int id, UpdatePersonDto updatePersonDto)
         {
             Person? person = await _sqlContext.Persons.FindAsync(id);
             if (person != null)
             {
                 _mapper.Map(updatePersonDto, person);
-                person.UpdatedAt=DateTime.UtcNow;                
+                person.UpdatedAt = DateTime.UtcNow;
                 await _sqlContext.SaveChangesAsync();
                 return true;
             }
@@ -54,7 +56,7 @@ namespace PropertyBusiness.Repositories
             }
             else return false;
         }
-         public async Task<List<Person>?> GetAllAsync()
+        public async Task<List<Person>?> GetAllAsync()
         {
             var persons = await _sqlContext.Persons.ToListAsync();
             return persons;

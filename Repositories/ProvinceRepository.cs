@@ -13,7 +13,7 @@ namespace PropertyBusiness.Repositories
 
         }
       
-        public async Task<Province> AddAsync(String title)
+        public async Task<Province> AddAsync(string title)
         {
             Province province = new Province
             {
